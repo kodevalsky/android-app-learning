@@ -24,10 +24,6 @@ import androidx.compose.material3.SecureTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,6 +31,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.myapplication.ui.theme.MyApplicationTheme
@@ -62,13 +59,13 @@ fun ExamplePreview() {
 fun MainScreen() {
     // Please don't ask me why one variable is remember and other one is rememberTextFieldState, this is so weird
     // since google recommends switching to the second option???? I just did it both ways
-    var username by remember { mutableStateOf("") }
+    val username = rememberTextFieldState()
     val password = rememberTextFieldState()
     val context = LocalContext.current
 
     MyApplicationTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            // Aaah, love everything in neat columns and rows, reminds of webdev and trying center a div every time
+            // Aah, love everything in neat columns and rows, reminds of webdev and trying center a div every time
             Column(
                 verticalArrangement = Arrangement.SpaceEvenly,
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -81,7 +78,7 @@ fun MainScreen() {
                 // Oh and did I forget i spent hours trying to figure out the API to the Material3 icons? smh...
                 Image(
                     painter = painterResource(R.drawable.logo),
-                    contentDescription = "Button to call the dialog",
+                    contentDescription = stringResource(R.string.app_logo_description),
                     modifier = Modifier
                         .size(200.dp)
                         .clip(RoundedCornerShape(16.dp))
@@ -89,13 +86,12 @@ fun MainScreen() {
                 // That's where the meat comes in, when it comes to the color section i just stole it from the docs
                 // and it magically worked so I'm not touching it anymore
                 TextField(
-                    value = username,
-                    onValueChange = { newText -> username = newText },
-                    label = { Text(text = "Username", color = Color.Black) },
+                    state = username,
+                    label = { Text(text = stringResource(R.string.username_input), color = Color.Black) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(R.drawable.person),
-                            contentDescription = "A person", modifier = Modifier.size(30.dp)
+                            contentDescription = stringResource(R.string.person_icon_descritpion), modifier = Modifier.size(30.dp)
                         )
                     },
                     shape = RoundedCornerShape(16.dp),
@@ -111,12 +107,12 @@ fun MainScreen() {
                 // and this one IS NOT?!?!
                 SecureTextField(
                     state = password,
-                    label = { Text(text = "Password", color = Color.Black) },
+                    label = { Text(text = stringResource(R.string.password_input), color = Color.Black) },
                     // Also I gotta say that I forgot how amazing resources google has for design with Material3...
                     leadingIcon = {
                         Icon(
                             painter = painterResource(R.drawable.lock),
-                            contentDescription = "A lock", modifier = Modifier.size(30.dp)
+                            contentDescription = stringResource(R.string.lock_icon_description), modifier = Modifier.size(30.dp)
                         )
                     },
                     shape = RoundedCornerShape(16.dp),
@@ -132,8 +128,8 @@ fun MainScreen() {
                 // the pain of looking at a bright-colored Login text on BRIGHT COLORED BUTTON
                 // I APOLOGIZE
                 Button(onClick = {
-                    evaluateLogin(username, password.text.toString(), context)
-                }) { Text(text = "Login") }
+                    evaluateLogin(username.text.toString(), password.text.toString(), context)
+                }) { Text(text = stringResource(R.string.button_description)) }
 
             }
         }

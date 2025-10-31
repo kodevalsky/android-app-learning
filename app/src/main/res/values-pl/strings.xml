@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Moja Aplikacja</string>
+    <string name="username_input">Nazwa Użytkownika</string>
+    <string name="button_description">Przycisk logowania</string>
+    <string name="person_icon_descritpion">Ikona w ksztalcie sylwetki ludzkiej</string>
+    <string name="password_input">Hasło</string>
+    <string name="lock_icon_description">Ikona w kształcie kłódki</string>
+    <string name="login_button_label">Zaloguj</string>
+    <string name="app_logo_description">Domyślne logo aplikacji</string>
+</resources>

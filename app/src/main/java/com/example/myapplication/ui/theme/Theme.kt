@@ -1,6 +1,5 @@
 package com.example.myapplication.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -9,24 +8,23 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 // These ones are actually being used, shame the Color.kt file is pretty much garbage now...
 private val DarkColorScheme = darkColorScheme(
-    background = Color(0xFFB77466),
-    primary = Color(0xFFFFE1AF),
-    secondary = Color(0xFFE2B59A),
-    tertiary = Color(0xFF957C62),
+    background = ClayRed,
+    primary = CreamyWhite,
+    secondary = CreamyBrown,
+    tertiary = LightBrown,
 )
 
 // Much wow, responsive design with the same colors for the light and dark mode (this is hell)
 // And also no code reusing... well, hello from the beginner side of software development
 private val LightColorScheme = lightColorScheme(
-    background = Color(0xFFB77466),
-    primary = Color(0xFFFFE1AF),
-    secondary = Color(0xFFE2B59A),
-    tertiary = Color(0xFF957C62),
+    background = ClayRed,
+    primary = CreamyWhite,
+    secondary = CreamyBrown,
+    tertiary = LightBrown,
 
 
     /* Other default colors to override
