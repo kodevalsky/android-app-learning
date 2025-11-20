@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">My Application</string>
     <string name="username_input">Username</string>
-    <string name="button_description">A button with a login label</string>
+    <string name="button_description">A button with a login lael</string>
     <string name="person_icon_descritpion">An icon representing a person</string>
     <string name="password_input">Password</string>
     <string name="lock_icon_description">An icon representing a closed lock</string>
