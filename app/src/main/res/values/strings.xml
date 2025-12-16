@@ -7,4 +7,5 @@
     <string name="lock_icon_description">An icon representing a closed lock</string>
     <string name="login_button_label">Login</string>
     <string name="app_logo_description">The default app logo</string>
+    <string name="title_activity_main2">My Application</string>
 </resources>

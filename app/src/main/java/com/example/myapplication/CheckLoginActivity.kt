@@ -1,5 +1,6 @@
 package com.example.myapplication
 
+import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -61,6 +62,10 @@ fun ExamplePreview() {
 fun MainScreen(loginState: LoginViewModel.LoginState, runAction: (LoginViewModel.LoginAction) -> Unit) {
     val context = LocalContext.current
 
+    if (loginState.isUserLoggedIn){
+        context.startActivity(Intent(context, LoggedInActivity::class.java))
+    }
+    
     MyApplicationTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             Column(

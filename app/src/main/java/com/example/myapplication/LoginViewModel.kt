@@ -1,18 +1,38 @@
 package com.example.myapplication
 
+import android.app.Application
 import android.widget.Toast
-import androidx.lifecycle.ViewModel
+import androidx.datastore.preferences.core.edit
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 
-class LoginViewModel : ViewModel() {
+class LoginViewModel(private val application: Application) : AndroidViewModel(application) {
     data class LoginState (
         val username: String = "",
         val password: String = "",
         val isUserLoggedIn: Boolean = false
     )
 
-    val loginState = MutableStateFlow(value = LoginState())
+    private val _loginState = MutableStateFlow(value = LoginState())
 
+    val loginState = _loginState.asStateFlow()
+
+    init {
+        val prefs = runBlocking { application.dataStore.data.first() }
+        val userName = prefs[usernameKey] ?: ""
+        val isLoggedIn = prefs[isLoggedInKey] ?: false
+
+        _loginState.value = _loginState.value.copy(
+            username = userName,
+            isUserLoggedIn = isLoggedIn
+        )
+
+    }
     sealed class LoginAction {
         data class SetUsername(val username: String) : LoginAction()
         data class SetPassword(val password: String) : LoginAction()
@@ -20,23 +40,30 @@ class LoginViewModel : ViewModel() {
     }
 
     fun checkIfCredentialsValid(context: android.content.Context) {
-        val message = if (loginState.value.username == "admin" && loginState.value.password == "password123") {
+        val message = if (_loginState.value.username == "admin" && _loginState.value.password == "password123") {
+            viewModelScope.launch {
+                application.dataStore.edit { preferences ->
+                    preferences[isLoggedInKey] = true
+                    preferences[usernameKey] = _loginState.value.username
+                }
+            _loginState.value = _loginState.value.copy(isUserLoggedIn = true)
+            }
             "Login Successful"
         } else {
             "Invalid Credentials"
         }
-        loginState.value = loginState.value.copy(isUserLoggedIn = true)
+        _loginState.value = _loginState.value.copy(isUserLoggedIn = true)
         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
     }
 
     fun onAction(action: LoginAction) {
         when (action) {
             is LoginAction.SetUsername -> {
-                loginState.value = loginState.value.copy(username = action.username)
+                _loginState.value = _loginState.value.copy(username = action.username)
             }
 
             is LoginAction.SetPassword -> {
-                loginState.value = loginState.value.copy(password = action.password)
+                _loginState.value = _loginState.value.copy(password = action.password)
             }
 
             is LoginAction.LoginAttempt -> {

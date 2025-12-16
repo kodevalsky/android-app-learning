@@ -8,4 +8,5 @@
     <string name="lock_icon_description">Ikona w kształcie kłódki</string>
     <string name="login_button_label">Zaloguj</string>
     <string name="app_logo_description">Domyślne logo aplikacji</string>
+    <string name="title_activity_main2">Moja Aplikacja</string>
 </resources>
